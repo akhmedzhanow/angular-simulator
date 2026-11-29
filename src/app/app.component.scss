@@ -142,6 +142,35 @@
   cursor: pointer;
 }
 
+.tour-search__button:disabled {
+  background-color: #9aabab;
+  color: #e5eaea;
+  cursor: not-allowed;
+}
+
+.live-input {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.live-input input {
+  width: 270px;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.live-input output {
+  overflow-wrap: anywhere;
+}
+
 .site-header__inner {
   max-width: 1180px;
   height: 100%;
@@ -191,6 +220,68 @@
   font-weight: 600;
 }
 
+.site-header__widget {
+  width: 160px;
+  height: 66px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__toggle {
+  width: 160px;
+  height: 30px;
+  border: 1px solid #fdfdfd;
+  border-radius: 4px;
+  background: transparent;
+  color: #fdfdfd;
+  font: 600 13px 'Nunito Sans', sans-serif;
+  cursor: pointer;
+}
+
+.site-header__counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.site-header__counter button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #fdfdfd;
+  border-radius: 4px;
+  background: transparent;
+  color: #fdfdfd;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-header__counter button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.site-header__counter output {
+  min-width: 20px;
+  text-align: center;
+}
+
+.site-header__actions {
+  width: 158px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.site-header__clock {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .site-header__button {
   width: 158px;
   height: 44px;
@@ -220,7 +311,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .site-header {
     height: auto;
     padding: 20px 0;
@@ -238,7 +329,9 @@
   .site-header__nav ul {
     flex-wrap: wrap;
   }
+}
 
+@media (max-width: 900px) {
   .hero__inner {
     padding-top: 260px;
   }
@@ -257,6 +350,10 @@
 }
 
 @media (max-width: 600px) {
+  .live-input {
+    flex-wrap: wrap;
+  }
+
   .hero__inner {
     padding-top: 140px;
   }
@@ -276,5 +373,250 @@
   .tour-search__field,
   .tour-search__button {
     flex-basis: 100%;
+  }
+}
+
+.section-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.about,
+.offers {
+  font-family: 'Nunito Sans', sans-serif;
+  color: #18121e;
+}
+
+.about {
+  padding: 100px 24px;
+  background-color: #fff;
+}
+
+.about__layout {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  align-items: center;
+  gap: 120px;
+}
+
+.about__photos {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 526;
+}
+
+.about__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  transition: transform 250ms, box-shadow 250ms;
+}
+
+.about__photo--mountain {
+  width: 73%;
+  height: 76%;
+}
+
+.about__front-photo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 73%;
+  height: 76%;
+}
+
+.about__photo:hover,
+.about__front-photo:hover .about__photo {
+  transform: scale(1.03);
+  box-shadow: 0 12px 24px rgba(26, 62, 62, 0.22);
+}
+
+.about__play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba(253, 253, 253, 0.75);
+  color: #1a3e3e;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.section-kicker {
+  margin: 0 0 8px;
+  color: #f2be22;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.about h2,
+.offers h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about__description,
+.offers__description {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.about__description {
+  margin: 40px 0;
+}
+
+.section-button {
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #1a3e3e;
+  color: #fdfdfd;
+  font: 600 16px 'Nunito Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color 250ms, transform 250ms;
+}
+
+.section-button:hover {
+  background-color: #286060;
+  transform: translateY(-2px);
+}
+
+.offers {
+  padding: 80px 24px 100px;
+  background-color: #f3f5f4;
+}
+
+.offers__layout {
+  display: grid;
+  grid-template-columns: 580px 510px;
+  align-items: center;
+  gap: 90px;
+}
+
+.offers__description {
+  margin: 40px 0;
+}
+
+.offers__benefits {
+  display: grid;
+  gap: 24px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 8px;
+  transition: background-color 250ms, box-shadow 250ms, transform 250ms;
+}
+
+.benefit-card:hover {
+  background-color: #fff;
+  box-shadow: 0 8px 20px rgba(26, 62, 62, 0.12);
+  transform: translateY(-3px);
+}
+
+.benefit-card img {
+  flex-shrink: 0;
+}
+
+.benefit-card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.benefit-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.offers__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.offers__gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 250ms, box-shadow 250ms;
+}
+
+.offers__gallery img:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.04);
+  box-shadow: 0 12px 24px rgba(26, 62, 62, 0.2);
+}
+
+.offers__gallery img:nth-child(1),
+.offers__gallery img:nth-child(4) {
+  border-radius: 0 50px 0 50px;
+}
+
+.offers__gallery img:nth-child(2),
+.offers__gallery img:nth-child(3) {
+  border-radius: 50px 0 50px 0;
+}
+
+@media (max-width: 1200px) {
+  .about__layout,
+  .offers__layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .offers__gallery {
+    width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .about__layout,
+  .offers__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about__photos,
+  .offers__gallery {
+    max-width: 510px;
+    margin: 0 auto;
+  }
+
+  .offers__gallery {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .about,
+  .offers {
+    padding: 64px 20px;
+  }
+
+  .section-kicker {
+    font-size: 20px;
+  }
+
+  .about h2,
+  .offers h2 {
+    font-size: 26px;
   }
 }
