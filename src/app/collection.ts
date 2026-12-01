@@ -5,19 +5,19 @@ export class Collection<T> {
     this.items = [...items];
   }
 
-  getAll(): T[] {
+  public getAll(): T[] {
     return [...this.items];
   }
 
-  getItem(index: number): T | undefined {
+  public getItem(index: number): T | undefined {
     return this.items[index];
   }
 
-  clear(): void {
+  public clear(): void {
     this.items = [];
   }
 
-  removeItem(index: number): boolean {
+  public removeItem(index: number): boolean {
     if (!Number.isInteger(index) || index < 0 || index >= this.items.length) {
       return false;
     }
@@ -26,7 +26,7 @@ export class Collection<T> {
     return true;
   }
 
-  replaceItem(index: number, item: T): boolean {
+  public replaceItem(index: number, item: T): boolean {
     if (!Number.isInteger(index) || index < 0 || index >= this.items.length) {
       return false;
     }
