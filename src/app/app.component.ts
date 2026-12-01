@@ -1,16 +1,24 @@
-import { Component, type OnDestroy } from '@angular/core';
+import { Component, inject, type OnDestroy } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TravelSectionsComponent } from './travel-sections.component';
 import { Color } from '../enums/Color';
+import { MessageType } from '../enums/MessageType';
+import { MessageService } from './message.service';
+import { LocalStorageService } from './local-storage.service';
 import { Collection } from './collection';
 import { users, type IUser } from './training';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet, TravelSectionsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnDestroy {
+  public readonly messageService = inject(MessageService);
+  private readonly storage = inject(LocalStorageService);
+  public readonly messageType = MessageType;
   public readonly companyName = 'РУМТИБЕТ';
   public isLoading = true;
   public currentDateTime = new Date().toLocaleString('ru-RU');
@@ -27,19 +35,19 @@ export class AppComponent implements OnDestroy {
       title: 'Опытный гид',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/sections/guide.svg',
+      icon: '/sections/experienced-guide-icon.svg',
     },
     {
       title: 'Безопасный поход',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/sections/safety.svg',
+      icon: '/sections/safe-hiking-icon.svg',
     },
     {
       title: 'Лояльные цены',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
-      icon: '/sections/price.svg',
+      icon: '/sections/affordable-prices-icon.svg',
     },
   ];
   private readonly timerId: ReturnType<typeof setInterval>;
@@ -75,16 +83,20 @@ export class AppComponent implements OnDestroy {
     }
   }
 
+  public showMessage(text: string, type: MessageType): void {
+    this.messageService.addMessage(text, type);
+  }
+
   public toggleHeaderWidget(): void {
     this.showClock = !this.showClock;
   }
 
   private saveLastVisit(): void {
-    localStorage.setItem('lastVisitDate', new Date().toISOString());
+    this.storage.setItem('lastVisitDate', new Date().toISOString());
   }
 
   private saveVisitCount(): void {
-    const previousCount = Number(localStorage.getItem('visitCount')) || 0;
-    localStorage.setItem('visitCount', String(previousCount + 1));
+    const previousCount = this.storage.getItem<number>('visitCount') ?? 0;
+    this.storage.setItem('visitCount', previousCount + 1);
   }
 }

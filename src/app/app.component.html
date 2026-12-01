@@ -1,14 +1,28 @@
 @if (isLoading) {
   <div class="page-loader" role="status" aria-label="Загрузка страницы">
-    <img class="page-loader__spinner" src="/loading-rotation.svg" alt="" width="80" height="80" />
+    <img class="page-loader__spinner" src="/loading-spinner.svg" alt="" width="80" height="80" />
   </div>
 }
+<div class="toast-list" aria-live="polite" aria-label="Уведомления">
+  @for (message of messageService.messages(); track message.id) {
+    <ng-container [ngTemplateOutlet]="toastTemplate" [ngTemplateOutletContext]="{ message: message }" />
+  }
+</div>
+
+<ng-template #toastTemplate let-message="message">
+  <div class="toast" role="status">
+    <img class="toast__icon" src="/notification-message-icon.svg" alt="" width="40" height="40" />
+    <div class="toast__body"><strong>{{ message.type }}</strong><span>{{ message.text }}</span></div>
+    <button class="toast__close" type="button" aria-label="Закрыть сообщение" (click)="messageService.closeMessage(message.id)"><img src="/notification-close-icon.svg" alt="" width="20" height="20" /></button>
+  </div>
+</ng-template>
+
 <div class="page-top" [hidden]="isLoading">
 <header class="site-header">
   <div class="site-header__inner">
     <div class="site-header__brand">
       <span class="site-header__mark">
-        <img src="/rumtibet-logo.svg" alt="" width="143" height="61" />
+        <img src="/rumtibet-brand-logo.svg" alt="" width="143" height="61" />
       </span>
       <span class="site-header__name">{{ companyName }}</span>
     </div>
@@ -121,13 +135,13 @@
       <div class="about__photos">
         <img
           class="about__photo about__photo--mountain"
-          src="/sections/about-mountain.jpg"
+          src="/sections/about-mountain-peaks.jpg"
           alt="Горная вершина среди облаков"
         />
         <div class="about__front-photo">
           <img
             class="about__photo"
-            src="/sections/about-cabin.jpg"
+            src="/sections/about-forest-cabin.jpg"
             alt="Домик среди деревьев в горах"
           />
           <span class="about__play-icon" aria-hidden="true">▶</span>
@@ -143,7 +157,7 @@
           Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
           поисками в классической латинской литературе.
         </p>
-        <button class="section-button" type="button">Программа тура</button>
+        <button class="section-button" type="button" (click)="showMessage('Программа недоступна', messageType.Warn)">Программа тура</button>
       </div>
     </div>
   </section>
@@ -170,16 +184,17 @@
           }
         </ul>
 
-        <button class="section-button" type="button">Стоимость программ</button>
+        <button class="section-button" type="button" (click)="showMessage('Стоимость отправлена на почту', messageType.Info)">Стоимость программ</button>
       </div>
 
       <div class="offers__gallery" aria-label="Фотографии походов">
-        <img src="/sections/offer-water.jpg" alt="Горное озеро" />
-        <img src="/sections/offer-hiker.jpg" alt="Путешественник в горах" />
-        <img src="/sections/offer-snow.jpg" alt="Поход по снежным горам" />
-        <img src="/sections/offer-valley.jpg" alt="Горная долина" />
+        <img src="/sections/offer-mountain-lake.jpg" alt="Горное озеро" />
+        <img src="/sections/offer-mountain-hiker.jpg" alt="Путешественник в горах" />
+        <img src="/sections/offer-snowy-mountains.jpg" alt="Поход по снежным горам" />
+        <img src="/sections/offer-mountain-valley.jpg" alt="Горная долина" />
       </div>
     </div>
   </section>
+  <app-travel-sections />
 </main>
 </div>

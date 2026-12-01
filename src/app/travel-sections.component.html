@@ -1,0 +1,39 @@
+<section class="destinations" aria-labelledby="destinations-title">
+  <div class="travel-container">
+    <p class="travel-kicker">по версии отдыхающих</p>
+    <h2 id="destinations-title">Популярные направления</h2>
+    <div class="destination-grid">
+      @for (destination of destinations; track destination.name) {
+        <article class="destination-card">
+          <img class="destination-card__image" [src]="destination.image" [alt]="destination.name" />
+          <span class="destination-card__rating"><img src="/sections/rating-star-icon.svg" alt="" />{{ destination.rating }}</span>
+          <div class="destination-card__details">
+            <div><h3>{{ destination.name }}</h3><p>{{ destination.description }}</p></div>
+            <span class="destination-card__price">{{ destination.price }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+  <div class="destinations__footer"><button class="travel-button" type="button" (click)="showRatingMessage()">Рейтинг направлений</button></div>
+</section>
+
+<section class="blog" aria-labelledby="blog-title">
+  <div class="travel-container">
+    <p class="travel-kicker">делимся впечатлениями</p>
+    <h2 id="blog-title">Блог о путешествиях</h2>
+    <div class="blog-grid">
+      @for (article of articles; track article.title) {
+        <article class="blog-card">
+          <img class="blog-card__image" [src]="article.image" [alt]="article.title" />
+          <div class="blog-card__content">
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.description }}</p>
+            <div class="blog-card__bottom"><time datetime="2023-04-01">01/04/2023</time><span>читать статью</span></div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<div class="blog-footer"><button class="travel-button" type="button" (click)="showMaterialsMessage()">Другие материалы</button></div>
